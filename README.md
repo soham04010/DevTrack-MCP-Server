@@ -6,7 +6,8 @@
 ![MCP](https://img.shields.io/badge/MCP-v2%20SDK-purple)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-Pytest-0A9EDC?logo=pytest&logoColor=white)
+[![Tests](https://github.com/soham04010/DevTrack-MCP-Server/actions/workflows/tests.yml/badge.svg)](https://github.com/soham04010/DevTrack-MCP-Server/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 ---
 
@@ -179,6 +180,7 @@ GITHUB_TOKEN=
 
 ```text
 .
+├── .github/workflows/tests.yml       # GitHub Actions CI running pytest on Python 3.11 & 3.12
 ├── server.py                         # MCPServer entrypoint & tool/resource/prompt definitions
 ├── src/
 │   ├── __init__.py
@@ -190,6 +192,7 @@ GITHUB_TOKEN=
 │   └── test_server.py                # Unit & registration tests (pytest + MockTransport)
 ├── Dockerfile                        # Streamable HTTP container (port 8000)
 ├── docker-compose.yml                # One-command persistent Docker setup
+├── LICENSE                           # MIT License
 ├── requirements.txt
 ├── pyproject.toml
 ├── .env.example
