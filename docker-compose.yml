@@ -1,0 +1,11 @@
+services:
+  devtrack-mcp:
+    build: .
+    container_name: devtrack-mcp
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    restart: unless-stopped

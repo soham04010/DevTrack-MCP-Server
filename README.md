@@ -63,8 +63,8 @@ flowchart LR
 
 ### 1. Clone & Install
 ```powershell
-git clone <your-repo-url>
-cd "MCP SERVER"
+git clone https://github.com/soham04010/DevTrack-MCP-Server.git
+cd DevTrack-MCP-Server
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
@@ -108,12 +108,13 @@ Add the server block from [`antigravity_mcp_config.example.json`](./antigravity_
 Verify it loaded in Antigravity under **Additional Options (`...`) > MCP Servers**.
 
 ### Option B: Docker (`Streamable HTTP`)
-Start Docker Desktop, then build and run the container with a persistent volume for `data/`:
+Start Docker Desktop, then run **once** using Docker Compose (or `docker run` without `--rm` so the container stays in Docker Desktop):
 ```powershell
-docker build -t devtrack-mcp .
-docker run --rm -p 8000:8000 -v "${PWD}/data:/app/data" devtrack-mcp
+docker compose up -d --build
 ```
-The remote MCP endpoint will be available at `http://localhost:8000/mcp`.
+After this, you don't need terminal commands—just open **Docker Desktop -> Containers** and click **Start / Stop** on `devtrack-mcp` anytime!
+
+The `-v "${PWD}/data:/app/data"` / `./data:/app/data` volume keeps `data/devtrack.db` saved on your drive, and the remote MCP endpoint runs at `http://localhost:8000/mcp`.
 
 ---
 
@@ -188,6 +189,7 @@ GITHUB_TOKEN=
 ├── tests/
 │   └── test_server.py                # Unit & registration tests (pytest + MockTransport)
 ├── Dockerfile                        # Streamable HTTP container (port 8000)
+├── docker-compose.yml                # One-command persistent Docker setup
 ├── requirements.txt
 ├── pyproject.toml
 ├── .env.example
