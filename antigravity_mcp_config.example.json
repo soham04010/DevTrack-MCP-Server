@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "devtrack-local": {
+      "command": "D:\\MCP SERVER\\.venv\\Scripts\\python.exe",
+      "args": [
+        "D:\\MCP SERVER\\server.py"
+      ]
+    }
+  }
+}
